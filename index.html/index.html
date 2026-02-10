@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine for Ritika 💖</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #ff5fa2, #ff1f4f);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      max-width: 430px; /* Instagram-style width */
+      height: 100vh;
+      padding: 22px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .active { display: flex; }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+
+    button {
+      width: 85%;
+      max-width: 300px;
+      padding: 16px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: #ffd1e6;
+      color: #b4004f;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      transition: all 0.3s ease;
+      margin: 8px 0;
+    }
+
+    button:hover { transform: scale(1.05); }
+
+    .btns {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .final-note {
+      width: 100%;
+      font-size: 1rem;
+      line-height: 1.65;
+      background: rgba(255,255,255,0.18);
+      padding: 22px;
+      border-radius: 22px;
+      margin-top: 20px;
+    }
+
+    .photo-frame {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border: 6px solid white;
+      border-radius: 16px;
+      object-fit: cover;
+      background: #fff;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+
+    .tl { top: 10px; left: 10px; }
+    .tr { top: 10px; right: 10px; }
+    .bl { bottom: 10px; left: 10px; }
+    .br { bottom: 10px; right: 10px; }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="hearts"></canvas>
+<canvas id="confetti"></canvas>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Ritika 💕</h1>
+  <h2>Can I ask you something baby? 🥺💗</h2>
+  <button onclick="goTo('page2')">Continue 💌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>Rithuuu 💖</h1>
+  <h2>Will you be my Valentine today? 🌹💕</h2>
+  <div class="btns">
+    <button id="yesBtn" onclick="yesClicked()">Yes 💘</button>
+    <button id="noBtn" onclick="noClicked()">No 😜</button>
+  </div>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page" id="finalPage">
+  <h1>I love you more my cutie piee 💞😘</h1>
+
+  <div class="final-note">
+    We’ve been together for <b>6 weeks, 42 days, 1,008 hours, and 60,480 minutes</b>, and every single moment with you has meant so much to me 💕🫶.<br><br>
+    I’m so grateful for every moment we share. Thank you soo much shuttusee for always being there for me in my every happiest and saddest moment in my life, taking care of me and for making my life so much happier.<br><br>
+    Being with you is the best part of my life babyy 🤌💌.
+  </div>
+
+  <img src="pic1.jpg" class="photo-frame tl" />
+  <img src="pic2.jpg" class="photo-frame tr" />
+  <img src="pic3.jpg" class="photo-frame bl" />
+  <img src="pic4.jpg" class="photo-frame br" />
+</div>
+
+<script>
+  function goTo(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  const noTexts = ['Please 🥺','One more chance baby 😭','Last chance 😝','plzz vave','ente muth alley','ente baby alley'];
+  let noIndex = 0;
+  let growScale = 1;
+
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+
+  function noClicked() {
+    noBtn.innerText = noTexts[noIndex];
+    noIndex = (noIndex + 1) % noTexts.length;
+    growScale += 0.15;
+    yesBtn.style.transform = `scale(${growScale})`;
+  }
+
+  function yesClicked() {
+    explodeHearts();
+    setTimeout(() => goTo('finalPage'), 900);
+  }
+
+  /* CONFETTI */
+  const confetti = document.getElementById('confetti');
+  const cctx = confetti.getContext('2d');
+  confetti.width = innerWidth;
+  confetti.height = innerHeight;
+  let particles = [];
+
+  function explodeHearts() {
+    for (let i = 0; i < 80; i++) {
+      particles.push({x: innerWidth/2, y: innerHeight/2, vx:(Math.random()-0.5)*8, vy:(Math.random()-0.5)*8, life:60});
+    }
+  }
+
+  function drawConfetti() {
+    cctx.clearRect(0,0,confetti.width,confetti.height);
+    particles.forEach((p,i)=>{
+      p.x+=p.vx; p.y+=p.vy; p.life--;
+      cctx.fillStyle='#ffb6d5';
+      cctx.beginPath(); cctx.arc(p.x,p.y,6,0,Math.PI*2); cctx.fill();
+      if(p.life<=0) particles.splice(i,1);
+    });
+    requestAnimationFrame(drawConfetti);
+  }
+  drawConfetti();
+
+  /* FLOATING HEARTS */
+  const canvas = document.getElementById('hearts');
+  const ctx = canvas.getContext('2d');
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  const hearts = [];
+
+  function Heart(){this.x=Math.random()*canvas.width;this.y=canvas.height+50;this.s=Math.random()*12+10;this.v=Math.random()*1.2+0.5;}
+  Heart.prototype.draw=function(){ctx.fillStyle='#ff8fc4';ctx.beginPath();ctx.moveTo(this.x,this.y);ctx.bezierCurveTo(this.x-this.s,this.y-this.s,this.x-this.s*1.5,this.y+this.s/2,this.x,this.y+this.s);ctx.bezierCurveTo(this.x+this.s*1.5,this.y+this.s/2,this.x+this.s,this.y-this.s,this.x,this.y);ctx.fill();};
+
+  function animateHearts(){ctx.clearRect(0,0,canvas.width,canvas.height);if(hearts.length<40)hearts.push(new Heart());hearts.forEach((h,i)=>{h.y-=h.v;h.draw();if(h.y<-60)hearts.splice(i,1);});requestAnimationFrame(animateHearts);} 
+  animateHearts();
+</script>
+
+</body>
+</html>
